@@ -10,10 +10,18 @@ function App() {
 
   useEffect(() => {
     const handleUsers = (onlineUsers) => {
-      setUsers(Array.isArray(onlineUsers) ? onlineUsers : [])
+      setUsers(
+        Array.isArray(onlineUsers)
+          ? onlineUsers
+          : []
+      )
     }
 
     socket.on('users', handleUsers)
+
+    if (!socket.connected) {
+      socket.connect()
+    }
 
     return () => {
       socket.off('users', handleUsers)
@@ -25,19 +33,24 @@ function App() {
   }
 
   const handleLogout = () => {
-    socket.disconnect()
     setUser(null)
     setUsers([])
   }
 
   if (!user) {
-    return <Login onLogin={handleLogin} />
+    return (
+      <Login
+        onLogin={handleLogin}
+      />
+    )
   }
 
   return (
     <Dashboard
       user={user}
-      users={users.filter((name) => name !== user)}
+      users={users.filter(
+        (name) => name !== user
+      )}
       onLogout={handleLogout}
     />
   )
