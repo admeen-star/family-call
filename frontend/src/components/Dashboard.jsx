@@ -733,7 +733,7 @@ function Dashboard({ user, users, onLogout }) {
 
     const peer = new SimplePeer({
       initiator,
-      trickle: false,
+      trickle: true,
       stream,
       config: {
         iceServers: ICE_SERVERS,
